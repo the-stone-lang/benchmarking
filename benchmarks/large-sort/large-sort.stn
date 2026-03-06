@@ -1,0 +1,19 @@
+// Large Sort
+// Generate pseudo-random array via LCG, sort it, checksum first 100 elements
+// Tests: sort builtin, array creation, array access
+
+import sort from primitives
+
+N = 50000
+n = N
+idx = range(n)
+data[i] = (idx[i] * 1103515245 + 12345) % 2147483648
+
+sorted = sort(data)
+
+checksum = evolve {s = 0.0, i = 0} while (i < 100) {
+    s' = s + sorted[i]
+    i' = i + 1
+}
+
+print("large-sort: " + str(checksum.s))

@@ -1,0 +1,11 @@
+{
+  "name": "@stone-lang/benchmarking",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Multi-language benchmark suite for the Stone programming language",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/the-stone-lang/benchmarking"
+  }
+}

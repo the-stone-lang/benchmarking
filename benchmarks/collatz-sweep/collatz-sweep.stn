@@ -1,0 +1,21 @@
+// Collatz Sweep
+// Compute total Collatz stopping times for n = 1..10000
+// Tests: conditional branching in tight loops, integer promotion, modulo
+
+N = 10000
+
+fn collatz_steps(n: num) -> num {
+    result = evolve {val = n, steps = 0}
+            while (val > 1) {
+        val' = if (val % 2 == 0) { val / 2 } else { 3 * val + 1 }
+        steps' = steps + 1
+    }
+    return(result.steps)
+}
+
+total = evolve {s = 0, i = 1} while (i <= N) {
+    s' = s + collatz_steps(i)
+    i' = i + 1
+}
+
+print("collatz-sweep: " + str(total.s))

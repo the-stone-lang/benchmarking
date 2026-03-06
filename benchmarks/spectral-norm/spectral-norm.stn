@@ -1,0 +1,28 @@
+// Spectral Norm
+// Eigenvalue computation: nested matrix operations
+// Tests: deeply nested evolve loops, floating-point division, sqrt
+
+import sqrt from math
+
+N = 100
+
+fn spectral_norm(n: num, iterations: num) -> num {
+    result = evolve { norm = 0, iter = 0 } while (iter < iterations) {
+        sum = evolve { s = 0, i = 0 } while (i < n) {
+            row_sum = evolve { rs = 0, j = 0 } while (j < n) {
+                denom = ((i + j) * (i + j + 1)) / 2 + i + 1
+                elem = 1.0 / denom
+                rs' = rs + elem
+                j' = j + 1
+            }
+            s' = s + row_sum.rs * row_sum.rs
+            i' = i + 1
+        }
+        norm' = sqrt(sum.s)
+        iter' = iter + 1
+    }
+    return(result.norm)
+}
+
+result = spectral_norm(N, 10)
+print("spectral_norm: " + str(result))

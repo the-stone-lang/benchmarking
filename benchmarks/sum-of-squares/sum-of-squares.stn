@@ -1,0 +1,16 @@
+// Sum of Squares
+// Simple hot loop: tests raw loop throughput
+// Tests: evolve loops, multiplication, accumulation
+
+N = 10000000
+
+fn sum_of_squares(n: num) -> num {
+    result = evolve { sum = 0, i = 1 } while (i <= n) {
+        sum' = sum + i * i
+        i' = i + 1
+    }
+    return(result.sum)
+}
+
+result = sum_of_squares(N)
+print("sum_sq: " + str(result))

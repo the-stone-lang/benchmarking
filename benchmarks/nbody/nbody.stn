@@ -1,0 +1,56 @@
+// N-Body Simulation
+// Gravitational physics: 4 bodies orbiting origin, computes kinetic energy
+// Tests: floating-point arithmetic, sqrt, evolve loops
+
+import sqrt from math
+
+N = 10000
+
+fn nbody(steps: num) -> num {
+    result = evolve {
+        x1 = 1.0, y1 = 0.0, x2 = 0.0, y2 = 2.0,
+        x3 = -1.5, y3 = 0.0, x4 = 0.0, y4 = -2.5,
+        vx1 = 0.0, vy1 = 0.5, vx2 = -0.4, vy2 = 0.0,
+        vx3 = 0.0, vy3 = -0.3, vx4 = 0.35, vy4 = 0.0,
+        step = 0
+    } while (step < steps) {
+        dt = 0.01
+        r1 = sqrt(x1*x1 + y1*y1) + 0.01
+        r2 = sqrt(x2*x2 + y2*y2) + 0.01
+        r3 = sqrt(x3*x3 + y3*y3) + 0.01
+        r4 = sqrt(x4*x4 + y4*y4) + 0.01
+        ax1 = -x1 / (r1*r1*r1)
+        ay1 = -y1 / (r1*r1*r1)
+        ax2 = -x2 / (r2*r2*r2)
+        ay2 = -y2 / (r2*r2*r2)
+        ax3 = -x3 / (r3*r3*r3)
+        ay3 = -y3 / (r3*r3*r3)
+        ax4 = -x4 / (r4*r4*r4)
+        ay4 = -y4 / (r4*r4*r4)
+        vx1' = vx1 + ax1*dt
+        vy1' = vy1 + ay1*dt
+        vx2' = vx2 + ax2*dt
+        vy2' = vy2 + ay2*dt
+        vx3' = vx3 + ax3*dt
+        vy3' = vy3 + ay3*dt
+        vx4' = vx4 + ax4*dt
+        vy4' = vy4 + ay4*dt
+        x1' = x1 + vx1*dt
+        y1' = y1 + vy1*dt
+        x2' = x2 + vx2*dt
+        y2' = y2 + vy2*dt
+        x3' = x3 + vx3*dt
+        y3' = y3 + vy3*dt
+        x4' = x4 + vx4*dt
+        y4' = y4 + vy4*dt
+        step' = step + 1
+    }
+    ke = 0.5 * (result.vx1*result.vx1 + result.vy1*result.vy1 +
+                result.vx2*result.vx2 + result.vy2*result.vy2 +
+                result.vx3*result.vx3 + result.vy3*result.vy3 +
+                result.vx4*result.vx4 + result.vy4*result.vy4)
+    return(ke)
+}
+
+result = nbody(N)
+print("nbody: " + str(result))

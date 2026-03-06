@@ -1,0 +1,31 @@
+// Mandelbrot Set
+// Complex number iteration: counts pixels in the set for a given resolution
+// Tests: nested evolve loops, floating-point arithmetic, conditionals
+
+N = 200
+
+fn mandelbrot(width: num, height: num, max_iter: num) -> num {
+    pixels := evolve { pixels = 0, py = 0 } while (py < height) {
+        row = evolve { row_count = 0, px = 0 } while (px < width) {
+            x0 = (px / width) * 3.5 - 2.5
+            y0 = (py / height) * 2.0 - 1.0
+
+            iter = evolve { x = 0, y = 0, i = 0 } while (x*x + y*y <= 4 && i < max_iter) {
+                xtemp = x*x - y*y + x0
+                y' = 2*x*y + y0
+                x' = xtemp
+                i' = i + 1
+            }
+
+            in_set = if (iter.i == max_iter) { 1 } else { 0 }
+            row_count' = row_count + in_set
+            px' = px + 1
+        }
+        pixels' = pixels + row.row_count
+        py' = py + 1
+    }
+    return(pixels)
+}
+
+result = mandelbrot(N, N, 100)
+print("mandelbrot: " + str(result))

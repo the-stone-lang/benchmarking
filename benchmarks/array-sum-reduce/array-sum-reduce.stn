@@ -1,0 +1,15 @@
+// Array Sum-Reduce
+// Create large array via indexed assignment, compute dot product with itself
+// Tests: array allocation (allocNativeArray), sequential access, accumulation
+
+N = 100000
+n = N
+idx = range(n)
+arr[i] = (idx[i] * 7 + 13) % 1000
+
+total = evolve {s = 0.0, i = 0} while (i < n) {
+    s' = s + arr[i] * arr[i]
+    i' = i + 1
+}
+
+print("array-sum-reduce: " + str(total.s))

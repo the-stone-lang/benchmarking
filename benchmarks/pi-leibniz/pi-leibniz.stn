@@ -1,0 +1,18 @@
+// Pi via Leibniz Series
+// pi/4 = 1 - 1/3 + 1/5 - 1/7 + ... (5 million terms)
+// Tests: FP division, modulo, conditional branching in hot loop
+
+N = 5000000
+
+fn pi_leibniz(n: num) -> num {
+    result = evolve {sum = 0.0, i = 0} while (i < n) {
+        term = 1.0 / (2 * i + 1)
+        sign = if (i % 2 == 0) { 1.0 } else { -1.0 }
+        sum' = sum + sign * term
+        i' = i + 1
+    }
+    return(result.sum * 4)
+}
+
+result = pi_leibniz(N)
+print("pi-leibniz: " + str(result))

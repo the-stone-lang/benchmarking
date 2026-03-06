@@ -1,0 +1,20 @@
+// Sieve of Eratosthenes
+// Prime counting with trial division
+// Tests: evolve loops, nested loops, modulo, conditionals
+
+N = 50000
+
+fn sieve_count(limit: num) -> num {
+    count := evolve { count = 0, n = 2 } while (n <= limit) {
+        is_prime = evolve { prime = 1, d = 2 } while (d * d <= n && prime == 1) {
+            prime' = if (n % d == 0) { 0 } else { prime }
+            d' = d + 1
+        }
+        count' = count + is_prime.prime
+        n' = n + 1
+    }
+    return(count)
+}
+
+result = sieve_count(N)
+print("sieve: " + str(result))

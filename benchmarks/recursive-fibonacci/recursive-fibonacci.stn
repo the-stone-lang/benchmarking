@@ -1,0 +1,13 @@
+// Recursive Fibonacci
+// Exponential call tree: fib(35) makes ~18 million function calls
+// Tests: recursion depth, function call overhead
+
+N = 35
+
+fn fib(n: num) -> num {
+    if (n <= 1) { return(n) }
+    return(fib(n - 1) + fib(n - 2))
+}
+
+result = fib(N)
+print("recursive-fibonacci: " + str(result))

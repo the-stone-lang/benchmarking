@@ -1,0 +1,34 @@
+// Matrix Multiply
+// Dense NxN matrix multiplication using triple-nested evolve
+// Tests: deeply nested loops, array indexed access, accumulated sums
+// Computes C = A * B for N=50, then sums all elements of C
+
+N = 50
+n = N
+idx = range(n)
+
+// Build matrix A: a[i][j] = (i * n + j) % 97 + 1
+a[i][j] = (idx[i] * n + idx[j]) % 97 + 1
+
+// Build matrix B: b[i][j] = (j * n + i) % 53 + 1
+b[i][j] = (idx[j] * n + idx[i]) % 53 + 1
+
+// Multiply C = A * B using evolve for accumulation, sum result
+fn matmul_sum(a_mat, b_mat, sz: num) -> num {
+    total = evolve {s = 0, i = 0} while (i < sz) {
+        row_result = evolve {row_s = 0, j = 0} while (j < sz) {
+            dot = evolve {d = 0, k = 0} while (k < sz) {
+                d' = d + a_mat[i][k] * b_mat[k][j]
+                k' = k + 1
+            }
+            row_s' = row_s + dot.d
+            j' = j + 1
+        }
+        s' = s + row_result.row_s
+        i' = i + 1
+    }
+    return(total.s)
+}
+
+result = matmul_sum(a, b, n)
+print("matrix-multiply: " + str(result))

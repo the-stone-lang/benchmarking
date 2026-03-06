@@ -1,0 +1,18 @@
+// Fibonacci Sequence
+// Pure arithmetic throughput: addition-heavy iterative computation
+// Tests: evolve loops, basic arithmetic
+
+N = 500000
+
+fn fibonacci(n: num) -> num {
+    a := evolve { a = 0, b = 1, i = 0 } while (i < n) {
+        next = a + b
+        a' = b
+        b' = next
+        i' = i + 1
+    }
+    return(a)
+}
+
+result = fibonacci(N)
+print("fibonacci: " + str(result))

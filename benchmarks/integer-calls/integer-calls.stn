@@ -1,0 +1,45 @@
+// Integer Calls Benchmark
+// Tests interprocedural integer promotion: functions with integer-only
+// parameters called in tight loops benefit from i64 params (no f64-i64 conversion).
+// Exercises: function calls, integer arithmetic, conditionals, evolve loops.
+
+N = 100000
+
+fn collatz_steps(n: num) -> num {
+    result = evolve { val = n, steps = 0 } while (val > 1) {
+        val' = if (val % 2 == 0) { val / 2 } else { 3 * val + 1 }
+        steps' = steps + 1
+    }
+    return(result.steps)
+}
+
+fn gcd(a: num, b: num) -> num {
+    result = evolve { x = a, y = b } while (y > 0) {
+        x' = y
+        y' = x % y
+    }
+    return(result.x)
+}
+
+fn is_prime(n: num) -> num {
+    if (n < 2) { return(0) }
+    result = evolve { i = 2, found = 1 } while (i * i <= n && found == 1) {
+        found' = if (n % i == 0) { 0 } else { found }
+        i' = i + 1
+    }
+    return(result.found)
+}
+
+fn bench_integer_calls(n: num) -> num {
+    result = evolve { total = 0, i = 1 } while (i <= n) {
+        c = collatz_steps(i)
+        g = gcd(i, n - i + 1)
+        p = is_prime(i)
+        total' = total + c + g + p
+        i' = i + 1
+    }
+    return(result.total)
+}
+
+result = bench_integer_calls(N)
+print("integer-calls: " + str(result))

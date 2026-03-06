@@ -1,0 +1,16 @@
+// Harmonic Series
+// Floating-point division throughput: sum of 1/i
+// Tests: evolve loops, floating-point division
+
+N = 1000000
+
+fn harmonic(n: num) -> num {
+    result = evolve { sum = 0, i = 1 } while (i <= n) {
+        sum' = sum + 1.0 / i
+        i' = i + 1
+    }
+    return(result.sum)
+}
+
+result = harmonic(N)
+print("harmonic: " + str(result))

@@ -1,0 +1,20 @@
+// Function Call Overhead
+// Nested function calls with arithmetic: tests call stack performance
+// Tests: function calls, basic arithmetic, evolve loops
+
+N = 500000
+
+fn add(a: num, b: num) -> num { return(a + b) }
+fn mul(a: num, b: num) -> num { return(a * b) }
+fn compute(x: num) -> num { return(add(mul(x, x), mul(add(x, 1), add(x, 2)))) }
+
+fn call_overhead(n: num) -> num {
+    sum := evolve { sum = 0, i = 0 } while (i < n) {
+        sum' = sum + compute(i)
+        i' = i + 1
+    }
+    return(sum)
+}
+
+result = call_overhead(N)
+print("calls: " + str(result))
